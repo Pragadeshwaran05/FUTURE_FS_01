@@ -24,6 +24,7 @@
 
     <!-- CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
 <link rel="stylesheet"
 href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
@@ -111,7 +112,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
 <!-- Navbar -->
 
-<nav class="navbar">
+<nav class="navbar" aria-label="Primary navigation">
 
     <div class="container">
 
@@ -123,6 +124,13 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
         </div>
 
+        <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
         <ul>
 
             <li><a href="#home" class="active">Home</a></li>
@@ -148,13 +156,17 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
 
         </a>
 
+        </div>
+
     </div>
 
 </nav>
 
+<div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
 <!-- Hero -->
 
-<section class="hero">
+<section id="home" class="hero">
 
 <div class="container hero-container">
 
@@ -1048,7 +1060,7 @@ Download Resume
     <div class="skill-items">
 
         <div class="tech">
-              <img src="static/images/render.png" alt="Render">
+            <img src="{{ url_for('static', filename='images/render.png') }}" alt="Render">
 
             <span>Render</span>
         </div>
@@ -1868,7 +1880,8 @@ window.addEventListener("load", () => {
 
         loader.classList.add("loader-hide");
 
-        document.body.style.overflow = "auto";
+        document.body.style.overflowX = "hidden";
+        document.body.style.overflowY = "auto";
 
     }, 2200);
 
@@ -1978,13 +1991,14 @@ window.addEventListener("load", () => {
 
     setTimeout(() => {
 
-        heroName.classList.add("shine-done");
+        if (heroName) { heroName.classList.add("shine-done"); }
 
     }, 1400);
 
 });
 
 </script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 
 </html>
